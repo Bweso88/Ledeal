@@ -16,11 +16,11 @@
 
     /* Light "canvas" theme (Stitch-like workspace). Interface frames switch back
        to the dark palette with .theme-dark (see below). */
-    --color-ink-950: #E9ECF1;
-    --color-ink-900: #EDEFF3;
+    --color-ink-950: #F1F3F6;
+    --color-ink-900: #F7F8FA;
     --color-ink-850: #FFFFFF;
     --color-ink-800: #FFFFFF;
-    --color-ink-700: #F5F6F9;
+    --color-ink-700: #F3F5F8;
     --color-ink-600: #E4E8EE;
     --color-ink-500: #D3D9E2;
     --color-line: #DCE0E7;
@@ -96,7 +96,7 @@
     html { scroll-behavior: smooth; color-scheme: light; }
     body {
         @apply bg-ink-900 text-fg font-body antialiased;
-        background-image: radial-gradient(circle, #BFC5CF 1px, transparent 1.3px);
+        background-image: radial-gradient(circle, #CDD2DA 1px, transparent 1.3px);
         background-size: 18px 18px;
     }
     ::selection { background: color-mix(in srgb, var(--color-brand) 55%, transparent); color: #fff; }
