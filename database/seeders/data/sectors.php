@@ -1,0 +1,32 @@
+<?php
+
+// [slug, icon, name, summary, challenges]
+return [
+    ['banking', 'account_balance', ['fr' => 'Banques & institutions financières', 'en' => 'Banks & Financial Institutions'],
+        ['fr' => 'Banque digitale, conformité, lutte contre la fraude et modernisation des systèmes cœur.', 'en' => 'Digital banking, compliance, fraud prevention and core system modernisation.'],
+        ['fr' => ['Parcours d’ouverture de compte digitalisés', 'Détection de fraude et scoring', 'Reporting réglementaire automatisé', 'Intégration mobile money'], 'en' => ['Digital account onboarding', 'Fraud detection and scoring', 'Automated regulatory reporting', 'Mobile money integration']]],
+    ['insurance', 'shield', ['fr' => 'Assurances', 'en' => 'Insurance'],
+        ['fr' => 'Gestion des sinistres, souscription, distribution digitale et relation client.', 'en' => 'Claims handling, underwriting, digital distribution and customer relations.'],
+        ['fr' => ['Traitement automatisé des déclarations de sinistre', 'Tarification assistée par la donnée', 'Portails assurés et distributeurs'], 'en' => ['Automated claims intake', 'Data-driven pricing', 'Policyholder and broker portals']]],
+    ['government', 'assured_workload', ['fr' => 'Institutions publiques', 'en' => 'Government Institutions'],
+        ['fr' => 'Services publics numériques, interopérabilité et souveraineté des données.', 'en' => 'Digital public services, interoperability and data sovereignty.'],
+        ['fr' => ['Démarches administratives en ligne', 'Interopérabilité entre administrations', 'Hébergement souverain et sécurité'], 'en' => ['Online public services', 'Inter-agency interoperability', 'Sovereign hosting and security']]],
+    ['enterprise', 'domain', ['fr' => 'Grandes entreprises', 'en' => 'Large Enterprises'],
+        ['fr' => 'Transformation du SI, intégration, IA à l’échelle et gouvernance.', 'en' => 'IT transformation, integration, AI at scale and governance.'],
+        ['fr' => ['Modernisation des applications historiques', 'Plateformes de données groupe', 'Industrialisation des cas d’usage IA'], 'en' => ['Legacy application modernisation', 'Group-wide data platforms', 'Industrialising AI use cases']]],
+    ['smes', 'storefront', ['fr' => 'PME', 'en' => 'SMEs'],
+        ['fr' => 'Outils de gestion, e-commerce et automatisation pragmatique, à budget maîtrisé.', 'en' => 'Management tools, e-commerce and pragmatic automation on a controlled budget.'],
+        ['fr' => ['Digitalisation des opérations', 'Vente en ligne', 'Automatisation administrative'], 'en' => ['Digitising operations', 'Online sales', 'Administrative automation']]],
+    ['startups', 'rocket_launch', ['fr' => 'Startups', 'en' => 'Startups'],
+        ['fr' => 'Du MVP au produit à l’échelle, avec une architecture prête pour la croissance.', 'en' => 'From MVP to product at scale, with architecture ready for growth.'],
+        ['fr' => ['MVP en quelques semaines', 'Produits natifs IA', 'Préparation aux levées de fonds (due diligence technique)'], 'en' => ['MVP in weeks', 'AI-native products', 'Fundraising readiness (technical due diligence)']]],
+    ['education', 'school', ['fr' => 'Établissements d’enseignement', 'en' => 'Educational Institutions'],
+        ['fr' => 'Plateformes d’apprentissage, gestion scolaire et tutorat assisté par l’IA.', 'en' => 'Learning platforms, school management and AI-assisted tutoring.'],
+        ['fr' => ['Plateformes e-learning en faible connectivité', 'Gestion des inscriptions et des notes', 'Assistants pédagogiques'], 'en' => ['Low-bandwidth e-learning platforms', 'Enrolment and grade management', 'Teaching assistants']]],
+    ['healthcare', 'health_and_safety', ['fr' => 'Santé', 'en' => 'Healthcare'],
+        ['fr' => 'Dossiers patients, télémédecine, logistique médicale et protection des données de santé.', 'en' => 'Patient records, telemedicine, medical logistics and health data protection.'],
+        ['fr' => ['Dossier patient informatisé', 'Prise de rendez-vous et télémédecine', 'Traçabilité des stocks de médicaments'], 'en' => ['Electronic health records', 'Appointments and telemedicine', 'Medicine stock traceability']]],
+    ['international-organizations', 'public', ['fr' => 'Organisations internationales', 'en' => 'International Organizations'],
+        ['fr' => 'Suivi de programmes, collecte de données terrain et reporting multi-pays.', 'en' => 'Programme monitoring, field data collection and multi-country reporting.'],
+        ['fr' => ['Collecte de données hors ligne', 'Tableaux de bord de suivi-évaluation', 'Plateformes multilingues'], 'en' => ['Offline data collection', 'Monitoring & evaluation dashboards', 'Multilingual platforms']]],
+];
