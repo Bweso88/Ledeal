@@ -69,7 +69,7 @@ class PublicSiteTest extends TestCase
     public function test_portfolio_shows_the_real_projects_and_no_illustrative_scenarios(): void
     {
         $this->get('/en/portfolio')
-            ->assertSee('Scolia')->assertSee('YOSEFA')->assertSee('Taxi Manager')->assertSee('KA-I CONGO')
+            ->assertSee('Scolia')->assertSee('YOSEFA')->assertSee('Taxi Manager')->assertSee('KA-I CONGO')->assertSee('GERIA')
             ->assertDontSee('Illustrative scenario');
         $this->assertSame(0, CaseStudy::where('kind', 'concept')->count());
         $this->get('/fr')->assertSee('Nos réalisations')->assertSee('Brazzaville');

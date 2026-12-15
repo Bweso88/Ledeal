@@ -2,7 +2,8 @@
 
 /*
  * Real projects delivered by the agency (kind = project).
- * Content based on the projects' own repositories (KA-I, ged-pme / yosefa-mobile, Scolia).
+ * Content based on the projects' own repositories (KA-I, ged-pme / yosefa-mobile, Scolia, Taxi Manager)
+ * and, for GERIA, on its public website.
  * Only factual statements: no invented metrics or client figures.
  */
 return [
@@ -45,7 +46,7 @@ return [
     [
         'slug' => 'ka-i-congo', 'sector' => 'enterprise', 'division' => 'software-engineering', 'visual' => 'kai', 'featured' => true,
         'url' => 'https://www.ka-icongo.com', 'kind' => 'project',
-        'techs' => ['tailwind', 'laravel'],
+        'techs' => ['tailwind', 'php'],
         'client' => ['fr' => 'KA-I CONGO · Pointe-Noire', 'en' => 'KA-I CONGO · Pointe-Noire'],
         'title' => ['fr' => 'KA-I CONGO — site bilingue d’une entreprise industrielle et maritime', 'en' => 'KA-I CONGO — bilingual website for an industrial and maritime company'],
         'summary' => ['fr' => 'Le site de KA-I CONGO, fournisseur d’équipements industriels, de matériel pétrolier et gazier, de personnel et de génie civil à Pointe-Noire.', 'en' => 'The website of KA-I CONGO, a supplier of industrial equipment, oil & gas equipment rental, staffing and civil works in Pointe-Noire.'],
@@ -53,5 +54,17 @@ return [
         'solution' => ['fr' => 'Un site rapide en français et en anglais (pages générées à l’avance, balises hreflang), fiches techniques des réservoirs, galerie du matériel, logos clients, et deux formulaires — demande de devis et message — traités en PHP avec référence de suivi, accusé de réception automatique dans la langue du visiteur et protections anti-spam.', 'en' => 'A fast site in French and English (pre-generated pages, hreflang tags), tank data sheets, equipment gallery, client logos, and two forms — quote request and message — processed in PHP with a tracking reference, automatic acknowledgement in the visitor’s language and anti-spam protection.'],
         'outcome' => ['fr' => 'Une vitrine professionnelle qui présente l’ensemble de l’offre et oriente chaque visiteur vers une demande de devis structurée.', 'en' => 'A professional showcase presenting the full offer and guiding each visitor towards a structured quote request.'],
         'metrics' => ['fr' => ['Site bilingue FR / EN', 'Demande de devis avec référence de suivi', 'Accusé de réception automatique', 'Protections anti-spam'], 'en' => ['Bilingual FR / EN site', 'Quote request with tracking reference', 'Automatic acknowledgement', 'Anti-spam protection']],
+    ],
+    [
+        'slug' => 'geria', 'sector' => 'government', 'division' => 'software-engineering', 'visual' => 'geria', 'featured' => false,
+        'url' => 'https://www.geriafrica.org', 'kind' => 'project',
+        'techs' => ['php', 'bootstrap'],
+        'client' => ['fr' => 'GERIA · Brazzaville', 'en' => 'GERIA · Brazzaville'],
+        'title' => ['fr' => 'GERIA — site institutionnel d’un groupe d’expertise panafricain', 'en' => 'GERIA — institutional website for a pan-African think tank'],
+        'summary' => ['fr' => 'Le site du Groupe d’Expertise sur les Réformes Institutionnelles en Afrique (GERIA), cadre de réflexion stratégique basé à Brazzaville, au service des gouvernants des organismes publics et privés africains.', 'en' => 'The website of GERIA (Groupe d’Expertise sur les Réformes Institutionnelles en Afrique), a Brazzaville-based strategic think tank serving the leaders of African public and private organisations.'],
+        'challenge' => ['fr' => 'Faire connaître l’organisation, sa vision et ses experts, rendre compte de ses activités — débats, formations, rencontres et missions — et diffuser ses publications auprès des décideurs, des partenaires et du public, en français comme en anglais.', 'en' => 'Present the organisation, its vision and its experts, report on its activities — debates, training, meetings and missions — and share its publications with decision-makers, partners and the public, in French and English.'],
+        'solution' => ['fr' => 'Un site PHP responsive (Bootstrap) en français et en anglais : présentation de l’organisation (à propos, mot du président, équipe, partenaires, experts et consultants, textes juridiques), agenda et activités, programmes et projets, actualités, médiathèque (galerie photo et reportages), publications téléchargeables (bulletin « Réformer », livret de présentation), espace d’adhésion « Devenir membre » et page de contact.', 'en' => 'A responsive PHP website (Bootstrap) in French and English: the organisation (about, president’s message, team, partners, experts and consultants, legal texts), agenda and activities, programmes and projects, news, a media library (photo gallery and reports), downloadable publications (the “Réformer” bulletin, presentation booklet), a “Become a member” section and a contact page.'],
+        'outcome' => ['fr' => 'Une vitrine institutionnelle qui réunit en un seul endroit la vision, les activités et les publications du GERIA, et oriente les visiteurs vers l’adhésion et le contact.', 'en' => 'An institutional showcase that brings together GERIA’s vision, activities and publications in one place, and guides visitors toward membership and contact.'],
+        'metrics' => ['fr' => ['Site bilingue FR / EN', 'Agenda et actualités', 'Médiathèque photo et vidéo', 'Publications téléchargeables', 'Adhésion en ligne'], 'en' => ['Bilingual FR / EN site', 'Agenda and news', 'Photo and video library', 'Downloadable publications', 'Online membership']],
     ],
 ];

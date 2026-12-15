@@ -24,7 +24,7 @@ return [
         'ai' => ['AI & Innovation', 'AI strategy, generative AI, agents, RAG, intelligent automation, AI integration, data intelligence and AI governance.'],
         'engineering' => ['Engineering & Technology', 'Software and cloud architecture, APIs, enterprise integration, databases, DevOps, cybersecurity and quality engineering.'],
         'industries' => ['Industries', 'Banks, insurers, government, large enterprises, SMEs, startups, education, healthcare and international organizations.'],
-        'portfolio' => ['Our work', 'Our work: Scolia, YOSEFA, Taxi Manager, KA-I CONGO — web platforms, mobile apps and websites.'],
+        'portfolio' => ['Our work', 'Our work: Scolia, YOSEFA, Taxi Manager, KA-I CONGO, GERIA — web platforms, mobile apps and websites.'],
         'insights' => ['Insights', 'Analysis and perspectives on AI, software engineering, data and cybersecurity.'],
         'about' => ['About', 'African roots, global ambitions: our vision of engineering in the AI era.'],
         'contact' => ['Contact', 'Tell us about your project: an engineer replies within 48 business hours.'],

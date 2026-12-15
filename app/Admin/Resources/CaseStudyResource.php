@@ -34,7 +34,7 @@ class CaseStudyResource extends Resource
             Field::belongsTo('sector_id', Sector::class)->label('Secteur'),
             Field::belongsTo('division_id', Division::class)->label('Division'),
             Field::text('url')->label('Lien vers le projet')->rules(['url:https,http'])->help('Optionnel : adresse publique du site ou de l’application.'),
-            Field::select('visual', ['scolia' => 'Projet Scolia', 'yosefa' => 'Projet Yosefa', 'kai' => 'Projet KA-I CONGO', 'taxi' => 'Projet Taxi Manager', 'architecture' => 'Architecture', 'pipeline' => 'Pipeline de données', 'cloud' => 'Cloud', 'security' => 'Sécurité', 'agents' => 'Agents', 'rag' => 'RAG', 'knowledge' => 'Base de connaissances', 'document' => 'Traitement documentaire'])->label('Visuel'),
+            Field::select('visual', ['scolia' => 'Projet Scolia', 'yosefa' => 'Projet Yosefa', 'kai' => 'Projet KA-I CONGO', 'taxi' => 'Projet Taxi Manager', 'geria' => 'Projet GERIA', 'architecture' => 'Architecture', 'pipeline' => 'Pipeline de données', 'cloud' => 'Cloud', 'security' => 'Sécurité', 'agents' => 'Agents', 'rag' => 'RAG', 'knowledge' => 'Base de connaissances', 'document' => 'Traitement documentaire'])->label('Visuel'),
             Field::textarea('summary')->label('Résumé')->translatable()->required(),
             Field::textarea('challenge')->label('Défi')->translatable()->required(),
             Field::textarea('solution')->label('Solution')->translatable()->required(),
