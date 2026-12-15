@@ -3,7 +3,7 @@
     $fields = [
         [tr('Fournisseur', 'Supplier'), 'SOTRAL SARL', 98],
         [tr('N° facture', 'Invoice no.'), 'F-2026-0418', 99],
-        [tr('Montant TTC', 'Total incl. VAT'), '4 250 000 XOF', 97],
+        [tr('Montant TTC', 'Total incl. VAT'), '4 250 000 XAF', 97],
         [tr('Échéance', 'Due date'), '30/01/2027', 74],
     ];
 @endphp

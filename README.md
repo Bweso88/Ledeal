@@ -61,5 +61,4 @@ Les champs traduisibles obligatoires doivent être remplis **en français et en 
 
 - **Études de cas** : les 4 études fournies sont des **scénarios illustratifs** (`kind = concept`), affichés comme tels.
   Ajoutez vos réalisations réelles avec le type « Projet client » uniquement avec l’accord du client.
-- **Coordonnées** (`AGENCY_EMAIL`, `AGENCY_PHONE`) : valeurs provisoires.
 - Les maquettes IA sont des démonstrations conceptuelles, signalées sur le site.

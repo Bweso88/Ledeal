@@ -3,7 +3,7 @@
     $steps = [
         ['done', tr('Réception de la pièce', 'Document received'), tr('classée : facture', 'classified: invoice')],
         ['done', tr('Rapprochement comptable', 'Accounting match'), tr('commande BC-1182', 'PO-1182')],
-        ['active', tr('Approbation', 'Approval'), tr('seuil > 2 M XOF → DAF', 'threshold > 2M XOF → CFO')],
+        ['active', tr('Approbation', 'Approval'), tr('seuil > 2 M XAF → DAF', 'threshold > 2M XAF → CFO')],
         ['todo', tr('Comptabilisation & archivage', 'Posting & archiving'), 'ERP'],
     ];
 @endphp

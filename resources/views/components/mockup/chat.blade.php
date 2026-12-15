@@ -13,7 +13,7 @@
         </div>
         <div class="flex items-center justify-between rounded-md border border-emerald/30 bg-emerald/5 px-2.5 py-1.5 font-mono text-[10px] text-emerald">
             <span class="flex items-center gap-1"><x-icon name="support_agent" class="text-[14px]" /> {{ tr('Transfert conseiller disponible', 'Advisor handoff available') }}</span>
-            <span>FR · EN · Wolof</span>
+            <span>FR · EN · Lingala</span>
         </div>
     </div>
 </x-window>
