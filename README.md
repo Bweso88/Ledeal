@@ -25,7 +25,7 @@ Tests : `php artisan test`
 
 | URL (`/fr/…` ou `/en/…`) | Contenu |
 |---|---|
-| `/` | Accueil : positionnement, « Au-delà du développement logiciel », 8 divisions, IA & systèmes intelligents (8 maquettes), rôle de l’ingénieur, méthode, secteurs, études, insights |
+| `/` | Accueil : positionnement, « Au-delà du développement logiciel », 8 divisions, IA & systèmes intelligents (8 maquettes), rôle de l’ingénieur, méthode, secteurs, réalisations, insights |
 | `/services`, `/services/{division}` | Catalogue des 8 divisions, services et expertises |
 | `/ai-innovation` | 8 offres IA : problème → solution → technologies → valeur → démarche ; RAG, multi-agents |
 | `/engineering` | 8 capacités d’ingénierie, propriétés d’architecture, diagrammes de référence, technologies |
@@ -59,6 +59,6 @@ Les champs traduisibles obligatoires doivent être remplis **en français et en 
 
 ## Contenus à remplacer avant la mise en ligne
 
-- **Études de cas** : les 4 études fournies sont des **scénarios illustratifs** (`kind = concept`), affichés comme tels.
+- **Réalisations** : 4 projets réels (`kind = project`) : Scolia, YOSEFA, Taxi Manager et KA-I CONGO, rédigés à partir des dépôts sources, sans métriques inventées. Ajoutez les captures ou chiffres validés par les clients via l’admin. Un projet de type `concept` resterait affiché comme « scénario illustratif ».
   Ajoutez vos réalisations réelles avec le type « Projet client » uniquement avec l’accord du client.
 - Les maquettes IA sont des démonstrations conceptuelles, signalées sur le site.

@@ -26,6 +26,8 @@
     'url' => route('home'),
     'logo' => asset('images/ledeal-logo.jpg'),
     'email' => config('agency.email'),
+    'telephone' => config('agency.phone'),
+    'address' => ['@type' => 'PostalAddress', 'addressLocality' => config('agency.city'), 'addressCountry' => config('agency.country_code')],
     'areaServed' => ['Africa', 'Europe', 'North America'],
     'knowsLanguage' => ['fr', 'en'],
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>

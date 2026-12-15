@@ -157,10 +157,10 @@
         <section class="section">
             <div class="container-page flex flex-col gap-10">
                 <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                    <x-section-head :eyebrow="__('site.home.portfolio_eyebrow')" :title="__('site.home.portfolio_title')" :text="__('site.portfolio.concept_note')" />
+                    <x-section-head :eyebrow="__('site.home.portfolio_eyebrow')" :title="__('site.home.portfolio_title')" :text="__('site.home.portfolio_text')" />
                     <a href="{{ route('portfolio.index') }}" class="btn btn-ghost shrink-0">{{ __('site.common.see_all') }}</a>
                 </div>
-                <div class="grid gap-4 md:grid-cols-3">
+                <div class="grid gap-4 md:grid-cols-2">
                     @foreach ($caseStudies as $study)<x-case-card :study="$study" />@endforeach
                 </div>
             </div>

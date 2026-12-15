@@ -59,16 +59,20 @@ class PublicSiteTest extends TestCase
     {
         $division = Division::first();
         $this->get("/en/services/{$division->slug}")->assertOk()->assertSee($division->translate('name', 'en'));
-        $this->get('/fr/portfolio/'.CaseStudy::first()->slug)->assertOk()->assertSee('Scénario illustratif');
+        $this->get('/fr/portfolio/ka-i-congo')->assertOk()->assertSee('Projet client')->assertSee('https://www.ka-icongo.com', false);
         $this->get('/en/insights/'.Article::first()->slug)->assertOk();
 
         $division->update(['is_published' => false]);
         $this->get("/fr/services/{$division->slug}")->assertNotFound();
     }
 
-    public function test_concept_case_studies_are_never_labelled_as_client_projects(): void
+    public function test_portfolio_shows_the_real_projects_and_no_illustrative_scenarios(): void
     {
-        $this->get('/en/portfolio')->assertSee('Illustrative scenario')->assertDontSee('Client project');
+        $this->get('/en/portfolio')
+            ->assertSee('Scolia')->assertSee('YOSEFA')->assertSee('Taxi Manager')->assertSee('KA-I CONGO')
+            ->assertDontSee('Illustrative scenario');
+        $this->assertSame(0, CaseStudy::where('kind', 'concept')->count());
+        $this->get('/fr')->assertSee('Nos réalisations')->assertSee('Brazzaville');
     }
 
     public function test_ai_and_engineering_pages_explain_each_offer(): void

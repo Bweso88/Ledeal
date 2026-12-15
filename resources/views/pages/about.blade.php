@@ -49,7 +49,7 @@
             <figure class="card relative overflow-hidden p-8" aria-label="{{ config('agency.offices') }}">
                 <div class="grid-bg pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
                 <ul class="relative grid grid-cols-3 gap-4 text-center">
-                    @foreach ([['public', tr('Afrique', 'Africa'), tr('Ancrage', 'Roots')], ['euro', tr('Europe', 'Europe'), tr('Clients & partenaires', 'Clients & partners')], ['language', tr('Amérique du Nord', 'North America'), tr('Clients & partenaires', 'Clients & partners')]] as [$icon, $region, $role])
+                    @foreach ([['public', tr('Afrique', 'Africa'), config('agency.city')], ['euro', tr('Europe', 'Europe'), tr('Clients & partenaires', 'Clients & partners')], ['language', tr('Amérique du Nord', 'North America'), tr('Clients & partenaires', 'Clients & partners')]] as [$icon, $region, $role])
                         <li class="flex flex-col items-center gap-2">
                             <x-accent :color="$loop->first ? 'vermilion' : 'sky'" class="size-14"><x-icon :name="$icon" class="text-[28px]" /></x-accent>
                             <span class="font-display text-title-lg font-semibold text-fg">{{ $region }}</span>

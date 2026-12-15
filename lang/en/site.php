@@ -24,7 +24,7 @@ return [
         'ai' => ['AI & Innovation', 'AI strategy, generative AI, agents, RAG, intelligent automation, AI integration, data intelligence and AI governance.'],
         'engineering' => ['Engineering & Technology', 'Software and cloud architecture, APIs, enterprise integration, databases, DevOps, cybersecurity and quality engineering.'],
         'industries' => ['Industries', 'Banks, insurers, government, large enterprises, SMEs, startups, education, healthcare and international organizations.'],
-        'portfolio' => ['Portfolio & case studies', 'Projects and reference scenarios in software engineering, AI, data and automation.'],
+        'portfolio' => ['Our work', 'Our work: Scolia, YOSEFA, Taxi Manager, KA-I CONGO — SaaS platforms, mobile apps and websites.'],
         'insights' => ['Insights', 'Analysis and perspectives on AI, software engineering, data and cybersecurity.'],
         'about' => ['About', 'African roots, global ambitions: our vision of engineering in the AI era.'],
         'contact' => ['Contact', 'Tell us about your project: an engineer replies within 48 business hours.'],
@@ -98,7 +98,8 @@ return [
         ],
 
         'portfolio_eyebrow' => 'Portfolio',
-        'portfolio_title' => 'Case studies and reference scenarios',
+        'portfolio_title' => 'Our work',
+        'portfolio_text' => 'Products designed, built and delivered by our teams: SaaS platforms, mobile apps and websites.',
         'insights_eyebrow' => 'Insights',
         'insights_title' => 'Perspectives from our engineers',
 
@@ -175,8 +176,9 @@ return [
 
     'portfolio' => [
         'eyebrow' => 'Portfolio',
-        'title' => 'Projects and reference scenarios',
-        'text' => 'Our studies show how we approach real problems: architecture, technologies, method and value metrics.',
+        'title' => 'Our work',
+        'text' => 'SaaS platforms, mobile apps and websites designed and delivered by our teams: the problem, the solution, the technology.',
+        'visit' => 'Visit the site',
         'concept_badge' => 'Illustrative scenario',
         'project_badge' => 'Client project',
         'concept_note' => 'Studies marked “Illustrative scenario” describe reference architectures and typical approaches. They are not client references.',
@@ -228,7 +230,7 @@ return [
     ],
 
     'footer' => [
-        'desc' => 'AI-native digital engineering and innovation agency. African roots, global ambitions.',
+        'desc' => 'AI-native digital engineering and innovation agency based in Brazzaville. African roots, global ambitions.',
         'explore' => 'Explore', 'divisions' => 'Divisions', 'contact' => 'Contact',
         'rights' => 'All rights reserved.', 'admin' => 'Administration',
     ],

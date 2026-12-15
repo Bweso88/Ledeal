@@ -22,6 +22,7 @@
             <h2 class="mb-1 font-mono text-label-md uppercase text-fg">{{ __('site.footer.contact') }}</h2>
             <a href="mailto:{{ config('agency.email') }}" class="text-body-sm text-subtle hover:text-fg">{{ config('agency.email') }}</a>
             <a href="tel:{{ preg_replace('/[^+0-9]/', '', config('agency.phone')) }}" class="text-body-sm text-subtle hover:text-fg">{{ config('agency.phone') }}</a>
+            <span class="text-body-sm text-fg/80">{{ config('agency.city') }}, {{ tr('République du Congo', 'Republic of the Congo') }}</span>
             <span class="text-body-sm text-subtle">{{ config('agency.offices') }}</span>
         </div>
     </div>

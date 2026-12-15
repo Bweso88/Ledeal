@@ -58,9 +58,15 @@ class CatalogSeeder extends Seeder
             AiSolution::updateOrCreate(['slug' => $slug], compact('icon', 'mockup', 'title', 'problem', 'steps', 'outcome') + ['sort_order' => $i]);
         }
 
+        // The illustrative scenarios of the first version were replaced by real projects.
+        CaseStudy::where('kind', 'concept')->whereIn('slug', [
+            'concept-banking-knowledge-assistant', 'concept-insurance-claims-automation',
+            'concept-public-services-platform', 'concept-health-data-platform',
+        ])->delete();
+
         foreach ($data('case_studies') as $i => $c) {
             $study = CaseStudy::updateOrCreate(['slug' => $c['slug']], [
-                'kind' => 'concept', 'visual' => $c['visual'], 'is_featured' => $c['featured'], 'sort_order' => $i,
+                'kind' => $c['kind'], 'url' => $c['url'], 'visual' => $c['visual'], 'is_featured' => $c['featured'], 'sort_order' => $i,
                 'sector_id' => Sector::where('slug', $c['sector'])->value('id'), 'division_id' => $division($c['division']),
                 'seo_title' => $c['title'], 'seo_description' => $c['summary'],
             ] + array_intersect_key($c, array_flip(['client', 'title', 'summary', 'challenge', 'solution', 'outcome', 'metrics'])));

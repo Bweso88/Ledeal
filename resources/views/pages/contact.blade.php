@@ -10,6 +10,7 @@
                     <h2 class="font-mono text-label-md uppercase text-subtle">{{ __('site.contact.direct') }}</h2>
                     <a href="mailto:{{ config('agency.email') }}" class="flex items-center gap-2 text-fg hover:text-sky"><x-icon name="mail" class="text-[20px] text-brand-soft" />{{ config('agency.email') }}</a>
                     <a href="tel:{{ preg_replace('/[^+0-9]/', '', config('agency.phone')) }}" class="flex items-center gap-2 text-fg hover:text-sky"><x-icon name="call" class="text-[20px] text-brand-soft" />{{ config('agency.phone') }}</a>
+                    <span class="flex items-center gap-2 text-fg"><x-icon name="location_on" class="text-[20px] text-brand-soft" />{{ config('agency.city') }}, {{ tr('République du Congo', 'Republic of the Congo') }}</span>
                     <span class="flex items-center gap-2 text-muted"><x-icon name="public" class="text-[20px] text-brand-soft" />{{ config('agency.offices') }}</span>
                 </div>
             </div>

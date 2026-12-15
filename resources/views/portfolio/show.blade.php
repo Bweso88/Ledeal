@@ -5,11 +5,14 @@
             @if ($study->sector)<span class="chip">{{ $study->sector->name }}</span>@endif
             @if ($study->division)<a href="{{ route('services.show', $study->division) }}" class="chip hover:text-fg">{{ $study->division->name }}</a>@endif
         </div>
+        @if ($study->url)
+            <a href="{{ $study->url }}" target="_blank" rel="noopener" class="btn btn-primary self-start">{{ __('site.portfolio.visit') }} <x-icon name="open_in_new" class="text-[18px]" /></a>
+        @endif
         @if ($study->isConcept())
             <p class="flex max-w-2xl items-start gap-2 rounded-md border border-amber/30 bg-amber/5 px-4 py-3 text-body-sm text-amber"><x-icon name="info" class="text-[18px]" />{{ __('site.portfolio.concept_note') }}</p>
         @endif
         <x-slot:visual>
-            <x-window :title="$study->slug" :badge="$study->isConcept()"><div class="flex min-h-[300px] items-center"><div class="w-full"><x-dynamic-component :component="'visual.'.($study->visual ?: 'architecture')" /></div></div></x-window>
+            <x-window :title="$study->slug" :badge="$study->isConcept()"><div class="flex h-[300px] items-center"><div class="h-full w-full"><x-dynamic-component :component="'visual.'.($study->visual ?: 'architecture')" /></div></div></x-window>
         </x-slot:visual>
     </x-page-hero>
 

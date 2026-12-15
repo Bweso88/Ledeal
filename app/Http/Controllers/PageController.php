@@ -19,7 +19,7 @@ class PageController extends Controller
             'divisions' => Division::published()->ordered()->withCount(['services' => fn ($q) => $q->published()])->get(),
             'aiSolutions' => AiSolution::published()->ordered()->get(),
             'sectors' => Sector::published()->ordered()->get(),
-            'caseStudies' => CaseStudy::published()->where('is_featured', true)->ordered()->with('sector')->take(3)->get(),
+            'caseStudies' => CaseStudy::published()->where('is_featured', true)->ordered()->with('sector')->take(4)->get(),
             'articles' => Article::published()->ordered()->take(3)->get(),
         ]);
     }

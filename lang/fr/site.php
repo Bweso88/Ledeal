@@ -24,7 +24,7 @@ return [
         'ai' => ['IA & Innovation', 'Stratégie IA, IA générative, agents, RAG, automatisation intelligente, intégration, data intelligence et gouvernance de l’IA.'],
         'engineering' => ['Ingénierie & technologie', 'Architecture logicielle et cloud, API, intégration d’entreprise, bases de données, DevOps, cybersécurité et ingénierie de la qualité.'],
         'industries' => ['Secteurs', 'Banques, assurances, institutions publiques, grandes entreprises, PME, startups, éducation, santé et organisations internationales.'],
-        'portfolio' => ['Portfolio & études', 'Projets et scénarios de référence en ingénierie logicielle, IA, données et automatisation.'],
+        'portfolio' => ['Réalisations', 'Nos réalisations : Scolia, YOSEFA, Taxi Manager, KA-I CONGO — plateformes SaaS, applications mobiles et sites web.'],
         'insights' => ['Insights', 'Analyses et points de vue sur l’IA, l’ingénierie logicielle, les données et la cybersécurité.'],
         'about' => ['À propos', 'Racines africaines, ambitions mondiales : notre vision de l’ingénierie à l’ère de l’IA.'],
         'contact' => ['Contact', 'Parlez-nous de votre projet : un ingénieur vous répond sous 48 heures ouvrées.'],
@@ -98,7 +98,8 @@ return [
         ],
 
         'portfolio_eyebrow' => 'Portfolio',
-        'portfolio_title' => 'Études et scénarios de référence',
+        'portfolio_title' => 'Nos réalisations',
+        'portfolio_text' => 'Des produits conçus, développés et livrés par nos équipes : plateformes SaaS, applications mobiles et sites web.',
         'insights_eyebrow' => 'Insights',
         'insights_title' => 'Points de vue de nos ingénieurs',
 
@@ -175,8 +176,9 @@ return [
 
     'portfolio' => [
         'eyebrow' => 'Portfolio',
-        'title' => 'Projets et scénarios de référence',
-        'text' => 'Nos études montrent comment nous abordons des problèmes réels : architecture, technologies, démarche et indicateurs de valeur.',
+        'title' => 'Nos réalisations',
+        'text' => 'Plateformes SaaS, applications mobiles et sites web conçus et livrés par nos équipes : le problème, la solution, les technologies.',
+        'visit' => 'Voir le site',
         'concept_badge' => 'Scénario illustratif',
         'project_badge' => 'Projet client',
         'concept_note' => 'Les études marquées « Scénario illustratif » décrivent des architectures de référence et des démarches types. Elles ne constituent pas des références clients.',
@@ -228,7 +230,7 @@ return [
     ],
 
     'footer' => [
-        'desc' => 'Agence d’ingénierie numérique, d’intelligence artificielle et d’innovation technologique. Racines africaines, ambitions mondiales.',
+        'desc' => 'Agence d’ingénierie numérique, d’intelligence artificielle et d’innovation technologique basée à Brazzaville. Racines africaines, ambitions mondiales.',
         'explore' => 'Explorer', 'divisions' => 'Divisions', 'contact' => 'Contact',
         'rights' => 'Tous droits réservés.', 'admin' => 'Administration',
     ],
