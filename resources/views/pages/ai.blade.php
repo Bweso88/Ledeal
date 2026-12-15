@@ -23,7 +23,7 @@
         </div>
     </section>
 
-    <section class="section bg-ink-950/60">
+    <section class="section">
         <div class="container-page">
             <x-section-head :eyebrow="__('site.ai.eyebrow')" :title="__('site.ai.capabilities_title')" />
             <div class="mt-10">
@@ -39,7 +39,7 @@
         </div>
     </section>
 
-    <section class="section bg-ink-950/60">
+    <section class="section">
         <div class="container-page flex flex-col gap-10">
             <x-section-head :title="__('site.ai.solutions_title')" :text="__('site.home.ai_note')" />
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

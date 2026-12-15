@@ -55,7 +55,7 @@
     </section>
 
     @if ($division->caseStudies->isNotEmpty())
-        <section class="section bg-ink-950/60">
+        <section class="section">
             <div class="container-page flex flex-col gap-8">
                 <h2 class="text-headline-lg font-semibold text-fg">{{ __('site.services.division_cases') }}</h2>
                 <div class="grid gap-4 md:grid-cols-3">@foreach ($division->caseStudies as $study)<x-case-card :study="$study" />@endforeach</div>

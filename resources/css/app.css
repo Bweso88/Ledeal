@@ -14,29 +14,31 @@
     --font-mono: 'Reddit Mono', ui-monospace, monospace;
     --font-sans: var(--font-body);
 
-    --color-ink-950: #080E1D;
-    --color-ink-900: #0D1322;
-    --color-ink-850: #111827;
-    --color-ink-800: #151B2B;
-    --color-ink-700: #191F2F;
-    --color-ink-600: #242A3A;
-    --color-ink-500: #2F3445;
-    --color-line: #2A3344;
-    --color-line-strong: #3E484F;
+    /* Light "canvas" theme (Stitch-like workspace). Interface frames switch back
+       to the dark palette with .theme-dark (see below). */
+    --color-ink-950: #E9ECF1;
+    --color-ink-900: #EDEFF3;
+    --color-ink-850: #FFFFFF;
+    --color-ink-800: #FFFFFF;
+    --color-ink-700: #F5F6F9;
+    --color-ink-600: #E4E8EE;
+    --color-ink-500: #D3D9E2;
+    --color-line: #DCE0E7;
+    --color-line-strong: #C3CAD5;
 
-    --color-fg: #DDE2F8;
-    --color-muted: #BDC8D1;
-    --color-subtle: #87929A;
+    --color-fg: #0D1322;
+    --color-muted: #414A5B;
+    --color-subtle: #646D7C;
     --color-paper: #ECE9E3;
 
     --color-brand: #D94326;
     --color-brand-strong: #C2381D;
-    --color-brand-soft: #FF8E72;
-    --color-sky: #8ED5FF;
-    --color-sky-strong: #38BDF8;
-    --color-indigo: #BDC2FF;
-    --color-amber: #FFC176;
-    --color-emerald: #6EE7B7;
+    --color-brand-soft: #C2381D;
+    --color-sky: #0369A1;
+    --color-sky-strong: #0284C7;
+    --color-indigo: #4F46E5;
+    --color-amber: #B45309;
+    --color-emerald: #047857;
 
     --text-display-xl: 64px;
     --text-display-xl--line-height: 68px;
@@ -91,18 +93,47 @@
 }
 
 @layer base {
-    html { scroll-behavior: smooth; color-scheme: dark; }
-    body { @apply bg-ink-900 text-fg font-body antialiased; }
+    html { scroll-behavior: smooth; color-scheme: light; }
+    body {
+        @apply bg-ink-900 text-fg font-body antialiased;
+        background-image: radial-gradient(circle, #BFC5CF 1px, transparent 1.3px);
+        background-size: 18px 18px;
+    }
     ::selection { background: color-mix(in srgb, var(--color-brand) 55%, transparent); color: #fff; }
     :focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; border-radius: 4px; }
     h1, h2, h3, h4 { @apply font-display text-balance; }
     p { text-wrap: pretty; }
 }
 
+/* Dark palette, kept for interface frames (windows, mockups, visuals),
+   like the screens laid out on the Stitch canvas. */
+.theme-dark {
+    color-scheme: dark;
+    color: var(--color-fg);
+    --color-ink-950: #080E1D;
+    --color-ink-900: #0D1322;
+    --color-ink-850: #111827;
+    --color-ink-800: #151B2B;
+    --color-ink-700: #191F2F;
+    --color-ink-600: #242A3A;
+    --color-ink-500: #2F3445;
+    --color-line: #2A3344;
+    --color-line-strong: #3E484F;
+    --color-fg: #DDE2F8;
+    --color-muted: #BDC8D1;
+    --color-subtle: #87929A;
+    --color-brand-soft: #FF8E72;
+    --color-sky: #8ED5FF;
+    --color-sky-strong: #38BDF8;
+    --color-indigo: #BDC2FF;
+    --color-amber: #FFC176;
+    --color-emerald: #6EE7B7;
+}
+
 @layer components {
     .container-page { @apply mx-auto w-full max-w-7xl px-5 md:px-6; }
     .eyebrow { @apply font-mono text-label-md uppercase text-brand-soft tracking-[0.12em]; }
-    .card { @apply min-w-0 rounded-xl border border-line bg-ink-800/70; }
+    .card { @apply min-w-0 rounded-xl border border-line bg-ink-800 shadow-[0_1px_2px_rgba(13,19,34,.06)]; }
     .card-hover { @apply transition duration-200 hover:border-line-strong hover:bg-ink-700; }
     .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-ink-800 px-2.5 py-1 font-mono text-label-sm text-muted; }
     .btn { @apply inline-flex items-center justify-center gap-2 rounded px-5 py-3 font-mono text-label-lg font-semibold transition duration-150; }

@@ -1,6 +1,5 @@
 <x-layouts.site :title="__('site.meta.contact.0')" :description="__('site.meta.contact.1')">
     <section class="relative overflow-hidden">
-        <div class="grid-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
         <div class="container-page relative grid gap-12 py-16 md:py-24 lg:grid-cols-12">
             <div class="flex flex-col gap-6 lg:col-span-5">
                 <span class="eyebrow">{{ __('site.contact.eyebrow') }}</span>

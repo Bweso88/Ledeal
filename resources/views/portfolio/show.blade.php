@@ -44,7 +44,7 @@
     </section>
 
     @if ($others->isNotEmpty())
-        <section class="section bg-ink-950/60">
+        <section class="section">
             <div class="container-page flex flex-col gap-8">
                 <h2 class="text-headline-lg font-semibold text-fg">{{ __('site.common.related') }}</h2>
                 <div class="grid gap-4 md:grid-cols-2">@foreach ($others as $other)<x-case-card :study="$other" />@endforeach</div>

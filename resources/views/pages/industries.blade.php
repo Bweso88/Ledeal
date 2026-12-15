@@ -23,7 +23,7 @@
         </div>
     </section>
 
-    <section class="section bg-ink-950/60">
+    <section class="section">
         <div class="container-page grid gap-4 md:grid-cols-2">
             @foreach (__('site.home.scale') as [$title, $text])
                 <div class="card flex flex-col gap-2 p-6">

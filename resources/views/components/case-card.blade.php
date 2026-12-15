@@ -1,6 +1,6 @@
 @props(['study'])
 <a href="{{ route('portfolio.show', $study) }}" class="card card-hover group flex h-full flex-col overflow-hidden" data-reveal>
-    <div class="relative h-48 overflow-hidden border-b border-line bg-ink-950 p-4">
+    <div class="theme-dark relative h-48 overflow-hidden border-b border-line bg-ink-950 p-4">
         <x-dynamic-component :component="'visual.'.($study->visual ?: 'architecture')" compact />
     </div>
     <div class="flex flex-1 flex-col gap-3 p-6">

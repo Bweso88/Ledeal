@@ -2,7 +2,6 @@
 
     {{-- ───────── HERO ───────── --}}
     <section class="relative overflow-hidden">
-        <div class="grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
         <div class="container-page relative grid gap-14 py-16 md:py-24 lg:grid-cols-12 lg:items-center">
             <div class="flex min-w-0 flex-col gap-6 lg:col-span-6">
                 <span class="eyebrow">{{ __('site.home.eyebrow') }}</span>
@@ -47,7 +46,7 @@
     </section>
 
     {{-- ───────── DIVISIONS ───────── --}}
-    <section class="section bg-ink-950/60">
+    <section class="section">
         <div class="container-page flex flex-col gap-12">
             <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <x-section-head :eyebrow="__('site.home.divisions_eyebrow')" :title="__('site.home.divisions_title')" :text="__('site.home.divisions_text')" />
@@ -94,7 +93,7 @@
     </section>
 
     {{-- ───────── THE ENGINEER IN THE AI ERA ───────── --}}
-    <section class="section bg-ink-950/60">
+    <section class="section">
         <div class="container-page grid gap-12 lg:grid-cols-12">
             <div class="flex flex-col gap-6 lg:col-span-5">
                 <x-section-head :eyebrow="__('site.home.engineer_eyebrow')" :title="__('site.home.engineer_title')" :text="__('site.home.engineer_text')" />
@@ -129,7 +128,7 @@
     </section>
 
     {{-- ───────── SECTORS & SCALE ───────── --}}
-    <section class="section bg-ink-950/60">
+    <section class="section">
         <div class="container-page flex flex-col gap-12">
             <x-section-head :eyebrow="__('site.home.sectors_eyebrow')" :title="__('site.home.sectors_title')" :text="__('site.home.sectors_text')" />
             <div class="grid gap-4 md:grid-cols-2">
@@ -169,7 +168,7 @@
 
     {{-- ───────── INSIGHTS ───────── --}}
     @if ($articles->isNotEmpty())
-        <section class="section bg-ink-950/60">
+        <section class="section">
             <div class="container-page flex flex-col gap-10">
                 <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                     <x-section-head :eyebrow="__('site.home.insights_eyebrow')" :title="__('site.home.insights_title')" />

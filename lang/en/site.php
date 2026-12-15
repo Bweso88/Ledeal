@@ -24,7 +24,7 @@ return [
         'ai' => ['AI & Innovation', 'AI strategy, generative AI, agents, RAG, intelligent automation, AI integration, data intelligence and AI governance.'],
         'engineering' => ['Engineering & Technology', 'Software and cloud architecture, APIs, enterprise integration, databases, DevOps, cybersecurity and quality engineering.'],
         'industries' => ['Industries', 'Banks, insurers, government, large enterprises, SMEs, startups, education, healthcare and international organizations.'],
-        'portfolio' => ['Our work', 'Our work: Scolia, YOSEFA, Taxi Manager, KA-I CONGO — SaaS platforms, mobile apps and websites.'],
+        'portfolio' => ['Our work', 'Our work: Scolia, YOSEFA, Taxi Manager, KA-I CONGO — web platforms, mobile apps and websites.'],
         'insights' => ['Insights', 'Analysis and perspectives on AI, software engineering, data and cybersecurity.'],
         'about' => ['About', 'African roots, global ambitions: our vision of engineering in the AI era.'],
         'contact' => ['Contact', 'Tell us about your project: an engineer replies within 48 business hours.'],
@@ -99,7 +99,7 @@ return [
 
         'portfolio_eyebrow' => 'Portfolio',
         'portfolio_title' => 'Our work',
-        'portfolio_text' => 'Products designed, built and delivered by our teams: SaaS platforms, mobile apps and websites.',
+        'portfolio_text' => 'Products designed, built and delivered by our teams: web platforms, mobile apps and websites.',
         'insights_eyebrow' => 'Insights',
         'insights_title' => 'Perspectives from our engineers',
 
@@ -177,7 +177,7 @@ return [
     'portfolio' => [
         'eyebrow' => 'Portfolio',
         'title' => 'Our work',
-        'text' => 'SaaS platforms, mobile apps and websites designed and delivered by our teams: the problem, the solution, the technology.',
+        'text' => 'web platforms, mobile apps and websites designed and delivered by our teams: the problem, the solution, the technology.',
         'visit' => 'Visit the site',
         'concept_badge' => 'Illustrative scenario',
         'project_badge' => 'Client project',

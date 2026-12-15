@@ -20,7 +20,7 @@
         </div>
     </section>
 
-    <section class="section bg-ink-950/60">
+    <section class="section">
         <div class="container-page flex flex-col gap-10">
             <x-section-head :title="__('site.engineering.diagram_title')" :text="__('site.engineering.diagram_text')" />
             <div class="grid gap-4 lg:grid-cols-3">
@@ -40,7 +40,7 @@
         </div>
     </section>
 
-    <section class="section bg-ink-950/60">
+    <section class="section">
         <div class="container-page flex flex-col gap-10">
             <x-section-head :title="__('site.engineering.stack_title')" :text="__('site.engineering.stack_text')" />
             <dl class="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">

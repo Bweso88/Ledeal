@@ -13,7 +13,7 @@
         </div>
     </section>
 
-    <section class="section bg-ink-950/60">
+    <section class="section">
         <div class="container-page grid gap-12 lg:grid-cols-12 lg:items-center">
             <div class="flex flex-col gap-6 lg:col-span-6">
                 <x-section-head :eyebrow="__('site.home.engineer_eyebrow')" :title="__('site.home.engineer_title')" :text="__('site.home.engineer_text')" />
@@ -43,11 +43,10 @@
         </div>
     </section>
 
-    <section class="section bg-ink-950/60">
+    <section class="section">
         <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
             <x-section-head :eyebrow="__('site.about.roots_label')" :title="__('site.about.roots_title')" :text="__('site.about.roots_text')" />
             <figure class="card relative overflow-hidden p-8" aria-label="{{ config('agency.offices') }}">
-                <div class="grid-bg pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
                 <ul class="relative grid grid-cols-3 gap-4 text-center">
                     @foreach ([['public', tr('Afrique', 'Africa'), config('agency.city')], ['euro', tr('Europe', 'Europe'), tr('Clients & partenaires', 'Clients & partners')], ['language', tr('Amérique du Nord', 'North America'), tr('Clients & partenaires', 'Clients & partners')]] as [$icon, $region, $role])
                         <li class="flex flex-col items-center gap-2">

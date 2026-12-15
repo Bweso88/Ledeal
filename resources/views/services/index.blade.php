@@ -10,7 +10,7 @@
     </x-page-hero>
 
     @foreach ($divisions as $division)
-        <section id="{{ $division->slug }}" class="scroll-mt-20 border-b border-line py-16 md:py-20 {{ $loop->even ? 'bg-ink-950/60' : '' }}">
+        <section id="{{ $division->slug }}" class="scroll-mt-20 border-b border-line py-16 md:py-20">
             <div class="container-page grid gap-10 lg:grid-cols-12">
                 <div class="flex flex-col gap-4 lg:col-span-4">
                     <div class="flex items-center gap-3">
