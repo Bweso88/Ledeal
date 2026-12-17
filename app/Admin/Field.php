@@ -3,6 +3,7 @@
 namespace App\Admin;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -87,6 +88,18 @@ class Field
         return tap(static::make($name, 'select'), fn ($f) => $f->options = $options);
     }
 
+    /** Single image uploaded to public/images/uploads; the column stores the public path. */
+    public static function image(string $name): static
+    {
+        return (new static($name, 'image'))->wide();
+    }
+
+    /** Several screenshots; the JSON column stores [['src', 'alt' => [fr, en], 'device'], …]. */
+    public static function gallery(string $name): static
+    {
+        return (new static($name, 'gallery'))->wide();
+    }
+
     public static function belongsTo(string $name, string $model, string $labelAttribute = 'name'): static
     {
         return tap(static::make($name, 'belongsTo'), function ($f) use ($model, $labelAttribute) {
@@ -145,6 +158,11 @@ class Field
         return $this;
     }
 
+    public function isUpload(): bool
+    {
+        return in_array($this->type, ['image', 'gallery'], true);
+    }
+
     public function isRelation(): bool
     {
         return $this->type === 'belongsToMany';
@@ -186,6 +204,21 @@ class Field
 
         if ($this->type === 'boolean') {
             return [$this->name => ['nullable', 'boolean']];
+        }
+
+        $imageRules = ['image', 'mimes:jpg,jpeg,png,webp', 'max:8192'];
+
+        if ($this->type === 'image') {
+            return [$this->name => array_merge(['nullable'], $imageRules), $this->name.'_remove' => ['nullable', 'boolean']];
+        }
+
+        if ($this->type === 'gallery') {
+            return [
+                $this->name.'_upload' => ['nullable', 'array', 'max:12'],
+                $this->name.'_upload.*' => $imageRules,
+                $this->name.'_remove' => ['nullable', 'array'],
+                $this->name.'_remove.*' => ['string'],
+            ];
         }
 
         if ($this->type === 'belongsToMany') {
@@ -244,6 +277,58 @@ class Field
             'datetime' => $value ? Carbon::parse($value)->format('Y-m-d\TH:i') : null,
             default => $value,
         };
+    }
+
+    /** Stores new uploads on the model and drops the images marked for removal. */
+    public function applyUpload(Model $model, array $input): void
+    {
+        if ($this->type === 'image') {
+            $current = $model->getAttribute($this->name);
+            if (($input[$this->name] ?? null) instanceof UploadedFile) {
+                $this->deleteUpload($current);
+                $model->setAttribute($this->name, $this->storeUpload($input[$this->name]));
+            } elseif (! empty($input[$this->name.'_remove'])) {
+                $this->deleteUpload($current);
+                $model->setAttribute($this->name, null);
+            }
+
+            return;
+        }
+
+        $remove = $input[$this->name.'_remove'] ?? [];
+        $shots = collect($model->getAttribute($this->name) ?? [])
+            ->reject(function (array $shot) use ($remove) {
+                $drop = in_array($shot['src'], $remove, true);
+                if ($drop) {
+                    $this->deleteUpload($shot['src']);
+                }
+
+                return $drop;
+            })->values();
+
+        $alt = method_exists($model, 'getTranslations') ? $model->getTranslations('title') : [];
+        foreach ($input[$this->name.'_upload'] ?? [] as $file) {
+            [$width, $height] = getimagesize($file->getRealPath()) ?: [1, 1];
+            $shots->push(['src' => $this->storeUpload($file), 'device' => $height > $width ? 'mobile' : 'desktop', 'alt' => $alt]);
+        }
+
+        $model->setAttribute($this->name, $shots->isEmpty() ? null : $shots->all());
+    }
+
+    private function storeUpload(UploadedFile $file): string
+    {
+        $name = Str::lower(Str::random(24)).'.'.$file->guessExtension();
+        $file->move(public_path('images/uploads'), $name);
+
+        return 'images/uploads/'.$name;
+    }
+
+    /** Only files uploaded through the admin are deleted, never the images shipped with the site. */
+    private function deleteUpload(?string $path): void
+    {
+        if ($path && str_starts_with($path, 'images/uploads/') && is_file(public_path($path))) {
+            @unlink(public_path($path));
+        }
     }
 
     private function splitLines(?string $text): array

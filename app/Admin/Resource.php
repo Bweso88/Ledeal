@@ -69,6 +69,11 @@ abstract class Resource
         $relations = [];
 
         foreach ($this->fields() as $field) {
+            if ($field->isUpload()) {
+                $field->applyUpload($model, $input);
+
+                continue;
+            }
             if ($field->isRelation()) {
                 $relations[$field->name] = $input[$field->name] ?? [];
 

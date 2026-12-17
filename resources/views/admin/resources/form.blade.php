@@ -14,7 +14,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ $action }}" class="card grid gap-6 p-6 lg:grid-cols-2">
+    <form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="card grid gap-6 p-6 lg:grid-cols-2">
         @csrf
         @if ($model) @method('PUT') @endif
 
@@ -37,6 +37,33 @@
                             </label>
                         @endforeach
                     </div>
+                @elseif ($field->type === 'image')
+                    @php($current = $field->formValue($model))
+                    <div class="flex flex-wrap items-start gap-4">
+                        @if ($current)
+                            <img src="{{ asset($current) }}" alt="" class="h-28 rounded border border-line object-cover">
+                        @endif
+                        <div class="flex flex-col gap-2">
+                            <input type="file" name="{{ $name }}" accept="image/jpeg,image/png,image/webp" class="text-body-sm text-muted">
+                            @if ($current)
+                                <label class="flex items-center gap-2 text-body-sm text-muted"><input type="checkbox" name="{{ $name }}_remove" value="1" class="size-4 accent-brand"> Retirer l’image</label>
+                            @endif
+                        </div>
+                    </div>
+                @elseif ($field->type === 'gallery')
+                    @php($shots = $field->formValue($model) ?? [])
+                    @if ($shots)
+                        <div class="flex flex-wrap gap-3">
+                            @foreach ($shots as $shot)
+                                <label class="flex w-28 flex-col gap-1 text-body-sm text-muted">
+                                    <img src="{{ asset($shot['src']) }}" alt="" class="h-28 w-28 rounded border border-line object-cover object-top">
+                                    <span class="flex items-center gap-1.5"><input type="checkbox" name="{{ $name }}_remove[]" value="{{ $shot['src'] }}" class="size-4 accent-brand"> Retirer</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    @endif
+                    <input type="file" name="{{ $name }}_upload[]" multiple accept="image/jpeg,image/png,image/webp" class="text-body-sm text-muted">
+                    @error($name.'_upload.*')<span class="text-body-sm text-brand-soft">{{ $message }}</span>@enderror
                 @elseif ($field->type === 'boolean')
                     <label class="flex items-center gap-2 text-body-sm text-fg">
                         <input type="hidden" name="{{ $name }}" value="0">

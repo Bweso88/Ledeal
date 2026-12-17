@@ -109,4 +109,20 @@ class PublicSiteTest extends TestCase
             ->assertSee(url('/fr/ai-innovation'), false)
             ->assertSee(url('/en/services/'.Division::first()->slug), false);
     }
+
+    public function test_project_pages_show_real_screenshots(): void
+    {
+        $this->get('/fr/portfolio/taxi-manager')->assertOk()
+            ->assertSee('images/portfolio/taxi-manager/cover.webp')
+            ->assertSee('images/portfolio/taxi-manager/admin-flotte.webp')
+            ->assertSee('Captures de l’application');
+        $this->get('/en/portfolio/scolia')->assertOk()->assertSee('Application screenshots')->assertSee('Parent home — Les Palmiers School');
+        $this->get('/fr/portfolio')->assertOk()->assertSee('images/portfolio/yosefa/cover.webp')->assertSee('images/portfolio/ka-i-congo/cover.webp');
+        foreach (CaseStudy::whereNotNull('cover_image')->get() as $study) {
+            $this->assertFileExists(public_path($study->cover_image));
+            foreach ($study->screenshots() as $shot) {
+                $this->assertFileExists(public_path($shot['src']));
+            }
+        }
+    }
 }

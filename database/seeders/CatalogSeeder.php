@@ -66,7 +66,7 @@ class CatalogSeeder extends Seeder
 
         foreach ($data('case_studies') as $i => $c) {
             $study = CaseStudy::updateOrCreate(['slug' => $c['slug']], [
-                'kind' => $c['kind'], 'url' => $c['url'], 'visual' => $c['visual'], 'is_featured' => $c['featured'], 'sort_order' => $i,
+                'kind' => $c['kind'], 'url' => $c['url'], 'cover_image' => $c['cover_image'] ?? null, 'gallery' => $c['gallery'] ?? null, 'visual' => $c['visual'], 'is_featured' => $c['featured'], 'sort_order' => $i,
                 'sector_id' => Sector::where('slug', $c['sector'])->value('id'), 'division_id' => $division($c['division']),
                 'seo_title' => $c['title'], 'seo_description' => $c['summary'],
             ] + array_intersect_key($c, array_flip(['client', 'title', 'summary', 'challenge', 'solution', 'outcome', 'metrics'])));

@@ -10,6 +10,14 @@ return [
     [
         'slug' => 'scolia', 'sector' => 'education', 'division' => 'software-engineering', 'visual' => 'scolia', 'featured' => true,
         'url' => null, 'kind' => 'project',
+        'cover_image' => 'images/portfolio/scolia/cover.webp',
+        'gallery' => [
+            ['src' => 'images/portfolio/scolia/parent-accueil-les-palmiers.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Accueil parent — École Les Palmiers : climat scolaire, résumé de la journée, prochains devoirs', 'en' => 'Parent home — Les Palmiers School: school climate, daily summary, upcoming homework']],
+            ['src' => 'images/portfolio/scolia/parent-accueil-saint-exupery.webp', 'device' => 'mobile', 'alt' => ['fr' => 'La même application aux couleurs d’une autre école : Collège Saint-Exupéry', 'en' => 'The same app in another school’s colours: Collège Saint-Exupéry']],
+            ['src' => 'images/portfolio/scolia/parent-agenda.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Annonces de la direction et calendrier scolaire, par enfant', 'en' => 'School announcements and calendar, per child']],
+            ['src' => 'images/portfolio/scolia/parent-acces-rapide.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Événements, rappels et accès rapide : actualités, absences, notes, emploi du temps, paiement', 'en' => 'Events, reminders and quick access: news, absences, grades, timetable, payment']],
+            ['src' => 'images/portfolio/scolia/enseignant-devoirs.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Espace enseignant : publication des devoirs par classe', 'en' => 'Teacher space: publishing homework by class']],
+        ],
         'techs' => ['laravel', 'flutter', 'postgresql'],
         'client' => ['fr' => 'Application scolaire · Éducation', 'en' => 'School app · Education'],
         'title' => ['fr' => 'Scolia — le cahier de liaison numérique de l’école', 'en' => 'Scolia — the school’s digital liaison notebook'],
@@ -22,6 +30,13 @@ return [
     [
         'slug' => 'yosefa', 'sector' => 'smes', 'division' => 'software-engineering', 'visual' => 'yosefa', 'featured' => true,
         'url' => null, 'kind' => 'project',
+        'cover_image' => 'images/portfolio/yosefa/cover.webp',
+        'gallery' => [
+            ['src' => 'images/portfolio/yosefa/espace-documentaire.webp', 'device' => 'desktop', 'alt' => ['fr' => 'Espace documentaire organisé par dossiers', 'en' => 'Document space organised by folders']],
+            ['src' => 'images/portfolio/yosefa/validation.webp', 'device' => 'desktop', 'alt' => ['fr' => 'Circuit de validation : approuver, rejeter ou demander une modification', 'en' => 'Approval workflow: approve, reject or request changes']],
+            ['src' => 'images/portfolio/yosefa/versions-partage.webp', 'device' => 'desktop', 'alt' => ['fr' => 'Versions, comparaison par OCR et partage sécurisé', 'en' => 'Versions, OCR comparison and secure sharing']],
+            ['src' => 'images/portfolio/yosefa/mobile-dossiers.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Application mobile : navigation dans les dossiers et import par photo', 'en' => 'Mobile app: browsing folders and importing by photo']],
+        ],
         'techs' => ['laravel', 'postgresql', 'redis', 'flutter', 'tailwind'],
         'client' => ['fr' => 'Application de GED · PME, cabinets, associations', 'en' => 'Document management app · SMEs, firms, associations'],
         'title' => ['fr' => 'YOSEFA — gestion électronique des documents et archivage', 'en' => 'YOSEFA — electronic document management and archiving'],
@@ -34,6 +49,15 @@ return [
     [
         'slug' => 'taxi-manager', 'sector' => 'smes', 'division' => 'software-engineering', 'visual' => 'taxi', 'featured' => true,
         'url' => null, 'kind' => 'project',
+        'cover_image' => 'images/portfolio/taxi-manager/cover.webp',
+        'gallery' => [
+            ['src' => 'images/portfolio/taxi-manager/admin-tableau-de-bord.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Tableau de bord du propriétaire : résultat net, recettes, dépenses, dettes et échéances du mois', 'en' => 'Owner dashboard: net result, takings, expenses, debts and monthly due dates']],
+            ['src' => 'images/portfolio/taxi-manager/admin-flotte.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Flotte : chaque taxi avec son chauffeur, ses recettes, ses dépenses et son état', 'en' => 'Fleet: each taxi with its driver, takings, expenses and status']],
+            ['src' => 'images/portfolio/taxi-manager/admin-recettes.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Recettes du mois par taxi et par chauffeur, à valider ou remises', 'en' => 'Monthly takings by taxi and driver, pending or handed in']],
+            ['src' => 'images/portfolio/taxi-manager/admin-rapports.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Rapports : recettes et dépenses, évolution sur 6 mois, classement des chauffeurs', 'en' => 'Reports: takings vs expenses, 6-month trend, driver ranking']],
+            ['src' => 'images/portfolio/taxi-manager/chauffeur-accueil.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Espace chauffeur : net estimé, recettes du jour et du mois, avances et dettes', 'en' => 'Driver space: estimated net pay, daily and monthly takings, advances and debts']],
+            ['src' => 'images/portfolio/taxi-manager/chauffeur-finances.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Fiche de paie du chauffeur : commission, avances déduites, net à recevoir', 'en' => 'Driver payslip: commission, deducted advances, net pay']],
+        ],
         'techs' => ['laravel', 'flutter', 'mysql', 'pest'],
         'client' => ['fr' => 'Application métier · Transport, République du Congo', 'en' => 'Business application · Transport, Republic of the Congo'],
         'title' => ['fr' => 'Taxi Manager — gestion et rentabilité d’une flotte de taxis', 'en' => 'Taxi Manager — fleet management and profitability for taxis'],
@@ -46,6 +70,12 @@ return [
     [
         'slug' => 'ka-i-congo', 'sector' => 'enterprise', 'division' => 'software-engineering', 'visual' => 'kai', 'featured' => true,
         'url' => 'https://www.ka-icongo.com', 'kind' => 'project',
+        'cover_image' => 'images/portfolio/ka-i-congo/cover.webp',
+        'gallery' => [
+            ['src' => 'images/portfolio/ka-i-congo/accueil-en.webp', 'device' => 'desktop', 'alt' => ['fr' => 'Version anglaise de la page d’accueil', 'en' => 'English version of the home page']],
+            ['src' => 'images/portfolio/ka-i-congo/devis-confirmation.webp', 'device' => 'desktop', 'alt' => ['fr' => 'Demande de devis : confirmation avec référence de suivi et accusé de réception', 'en' => 'Quote request: confirmation with tracking reference and acknowledgement']],
+            ['src' => 'images/portfolio/ka-i-congo/mobile.webp', 'device' => 'wide', 'alt' => ['fr' => 'Version mobile : accueil FR / EN, menu, prestations, chiffres clés et formulaire de devis', 'en' => 'Mobile version: FR / EN home, menu, services, key figures and quote form']],
+        ],
         'techs' => ['tailwind', 'php'],
         'client' => ['fr' => 'KA-I CONGO · Pointe-Noire', 'en' => 'KA-I CONGO · Pointe-Noire'],
         'title' => ['fr' => 'KA-I CONGO — site bilingue d’une entreprise industrielle et maritime', 'en' => 'KA-I CONGO — bilingual website for an industrial and maritime company'],

@@ -2,12 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\CaseStudy;
 use App\Models\Division;
 use App\Models\Service;
 use App\Models\Technology;
 use App\Models\User;
 use Database\Seeders\CatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
 class AdminTest extends TestCase
@@ -107,5 +109,37 @@ class AdminTest extends TestCase
     public function test_contact_requests_cannot_be_created_from_admin(): void
     {
         $this->actingAs($this->admin)->get('/admin/contact-requests/create')->assertNotFound();
+    }
+
+    public function test_admin_can_upload_and_remove_project_images(): void
+    {
+        $this->actingAs($this->admin);
+        $study = CaseStudy::where('slug', 'geria')->firstOrFail();
+        $payload = ['kind' => 'project', 'slug' => 'geria', 'is_published' => 1]
+            + collect(['title', 'client', 'summary', 'challenge', 'solution', 'outcome'])
+                ->mapWithKeys(fn ($f) => [$f => $study->getTranslations($f)])->all();
+
+        $this->put("/admin/case-studies/{$study->id}", $payload + [
+            'cover_image' => UploadedFile::fake()->image('cover.png', 1600, 1000),
+            'gallery_upload' => [UploadedFile::fake()->image('phone.png', 390, 844), UploadedFile::fake()->image('web.png', 1600, 1000)],
+        ])->assertRedirect();
+
+        $study->refresh();
+        $uploaded = array_merge([$study->cover_image], array_column($study->gallery, 'src'));
+        $this->assertStringStartsWith('images/uploads/', $study->cover_image);
+        $this->assertSame(['mobile', 'desktop'], array_column($study->gallery, 'device'));
+        foreach ($uploaded as $path) {
+            $this->assertFileExists(public_path($path));
+        }
+        $this->get('/fr/portfolio/geria')->assertOk()->assertSee($study->cover_image)->assertSee('Captures de l’application');
+
+        // Remove everything: files uploaded through the admin are deleted from disk.
+        $this->put("/admin/case-studies/{$study->id}", $payload + ['cover_image_remove' => 1, 'gallery_remove' => array_column($study->gallery, 'src')])->assertRedirect();
+        $study->refresh();
+        $this->assertNull($study->cover_image);
+        $this->assertNull($study->gallery);
+        foreach ($uploaded as $path) {
+            $this->assertFileDoesNotExist(public_path($path));
+        }
     }
 }
