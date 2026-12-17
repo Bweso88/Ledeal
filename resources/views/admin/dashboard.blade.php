@@ -1,4 +1,16 @@
 <x-admin.layout title="Tableau de bord">
+    @if ($updatePending)
+        <section class="card mb-8 flex flex-wrap items-center justify-between gap-4 border-brand/40 p-6">
+            <div>
+                <h2 class="text-title-lg font-semibold text-fg">Une nouvelle version du site a été installée</h2>
+                <p class="mt-1 text-body-sm text-muted">Appliquez-la pour mettre à jour la base de données (projets, services, articles). Les demandes de contact et les comptes ne sont pas modifiés.</p>
+            </div>
+            <form method="POST" action="{{ route('admin.site-update') }}">
+                @csrf
+                <button class="btn btn-primary">Appliquer la mise à jour</button>
+            </form>
+        </section>
+    @endif
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         @foreach ($stats as $slug => $stat)
             <a href="{{ route('admin.resources.index', $slug) }}" class="card card-hover flex items-center gap-4 p-5">

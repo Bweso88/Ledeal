@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ResourceController;
+use App\Http\Controllers\Admin\SiteUpdateController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\InsightController;
 use App\Http\Controllers\PageController;
@@ -52,6 +53,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['auth', 'admin'])->group(function () {
         Route::post('logout', [AuthController::class, 'destroy'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::post('site-update', SiteUpdateController::class)->name('site-update');
 
         Route::controller(ResourceController::class)->prefix('{resource}')->where(['resource' => '[a-z-]+'])->group(function () {
             Route::get('/', 'index')->name('resources.index');

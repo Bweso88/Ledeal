@@ -3,10 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\CaseStudy;
+use App\Models\ContactRequest;
 use App\Models\Division;
 use App\Models\Service;
 use App\Models\Technology;
 use App\Models\User;
+use App\Support\SiteUpdate;
 use Database\Seeders\CatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -147,5 +149,35 @@ class AdminTest extends TestCase
         foreach ($seeded as $path) {
             $this->assertFileExists(public_path($path));
         }
+    }
+
+    public function test_admin_can_apply_a_site_update_without_losing_contact_requests(): void
+    {
+        $stamp = storage_path('app/site-version');
+        $backup = is_file($stamp) ? file_get_contents($stamp) : null;
+        @unlink($stamp);
+
+        try {
+            $this->actingAs($this->admin);
+            ContactRequest::create(['name' => 'Awa', 'email' => 'awa@example.com', 'message' => 'Bonjour', 'locale' => 'fr', 'status' => 'new']);
+            CaseStudy::where('slug', 'geria')->update(['gallery' => null, 'cover_image' => null]);
+
+            $this->assertTrue(SiteUpdate::pending());
+            $this->get('/admin')->assertOk()->assertSee('Appliquer la mise à jour');
+
+            $this->post('/admin/site-update')->assertRedirect('/admin');
+
+            $this->assertFalse(SiteUpdate::pending());
+            $this->assertSame('images/portfolio/geria/cover.webp', CaseStudy::where('slug', 'geria')->value('cover_image'));
+            $this->assertSame(1, ContactRequest::count());
+            $this->get('/admin')->assertOk()->assertDontSee('Appliquer la mise à jour');
+        } finally {
+            $backup === null ? @unlink($stamp) : file_put_contents($stamp, $backup);
+        }
+    }
+
+    public function test_guests_cannot_apply_a_site_update(): void
+    {
+        $this->post('/admin/site-update')->assertRedirect('/admin/login');
     }
 }

@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>{{ $title }} — Administration {{ config('agency.name') }}</title>
     <link rel="icon" href="{{ asset('images/ledeal-logo.jpg') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600;700&family=Commissioner:wght@400;500;600&family=Reddit+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@500;600;700&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300,0..1,0&display=block" rel="stylesheet">
     @vite(['resources/css/app.css'])
 </head>

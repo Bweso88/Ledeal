@@ -16,7 +16,7 @@
         <nav aria-label="{{ __('site.nav.main') }}" class="hidden items-center gap-5 xl:flex">
             @foreach ($links as $route => $key)
                 <a href="{{ route($route) }}" @class([
-                    'whitespace-nowrap font-mono text-label-lg transition-colors',
+                    'whitespace-nowrap font-mono text-label-lg font-medium transition-colors',
                     'text-fg' => $isActive($route),
                     'text-subtle hover:text-fg' => ! $isActive($route),
                 ]) @if ($isActive($route)) aria-current="page" @endif>{{ __("site.nav.$key") }}</a>

@@ -14,14 +14,14 @@
         @foreach ($rings as [$r, $color, $label])
             <circle cx="50" cy="50" r="{{ $r }}" fill="none" stroke="{{ $stroke[$color] }}" stroke-opacity=".45" stroke-width=".4" stroke-dasharray="{{ $loop->first ? '1.2 1.2' : '0' }}" />
             @unless ($compact)
-                <text x="50" y="{{ 50 - $r + 4 }}" text-anchor="middle" fill="{{ $stroke[$color] }}" font-family="Reddit Mono, monospace" font-size="2.7">{{ $label }}</text>
+                <text x="50" y="{{ 50 - $r + 4 }}" text-anchor="middle" fill="{{ $stroke[$color] }}" font-family="Mona Sans, sans-serif" font-size="2.7">{{ $label }}</text>
             @endunless
         @endforeach
         <circle cx="50" cy="50" r="10" fill="rgba(217,67,38,.15)" stroke="var(--color-brand)" stroke-width=".5" />
-        <text x="50" y="49.5" text-anchor="middle" fill="var(--color-fg)" font-family="Reddit Mono, monospace" font-size="2.6">{{ tr('Actifs', 'Critical') }}</text>
-        <text x="50" y="53" text-anchor="middle" fill="var(--color-fg)" font-family="Reddit Mono, monospace" font-size="2.6">{{ tr('critiques', 'assets') }}</text>
+        <text x="50" y="49.5" text-anchor="middle" fill="var(--color-fg)" font-family="Mona Sans, sans-serif" font-size="2.6">{{ tr('Actifs', 'Critical') }}</text>
+        <text x="50" y="53" text-anchor="middle" fill="var(--color-fg)" font-family="Mona Sans, sans-serif" font-size="2.6">{{ tr('critiques', 'assets') }}</text>
         @unless ($compact)
-            <text x="50" y="97" text-anchor="middle" fill="var(--color-brand-soft)" font-family="Reddit Mono, monospace" font-size="2.6">{{ tr('IA · garde-fous · anti-injection de prompt', 'AI · guardrails · prompt-injection defence') }}</text>
+            <text x="50" y="97" text-anchor="middle" fill="var(--color-brand-soft)" font-family="Mona Sans, sans-serif" font-size="2.6">{{ tr('IA · garde-fous · anti-injection de prompt', 'AI · guardrails · prompt-injection defence') }}</text>
         @endunless
     </svg>
 </figure>

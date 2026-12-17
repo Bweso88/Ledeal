@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactRequest;
+use App\Support\SiteUpdate;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -18,6 +19,7 @@ class DashboardController extends Controller
             'stats' => $stats,
             'requests' => ContactRequest::latest()->take(6)->get(),
             'newRequests' => ContactRequest::where('status', 'new')->count(),
+            'updatePending' => SiteUpdate::pending(),
         ]);
     }
 }

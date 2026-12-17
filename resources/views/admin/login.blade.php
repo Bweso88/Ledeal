@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
     <title>Connexion — Administration {{ config('agency.name') }}</title>
-    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600;700&family=Commissioner:wght@400;500&family=Reddit+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600;700&family=Commissioner:wght@400;500&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
 </head>
 <body class="flex min-h-screen items-center justify-center p-6">

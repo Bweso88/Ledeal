@@ -11,7 +11,7 @@
 @theme {
     --font-display: 'Mona Sans', ui-sans-serif, system-ui, sans-serif;
     --font-body: 'Commissioner', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'Reddit Mono', ui-monospace, monospace;
+    --font-mono: 'Mona Sans', ui-sans-serif, system-ui, sans-serif;
     --font-sans: var(--font-body);
 
     /* Light "canvas" theme (Stitch-like workspace). Interface frames switch back
