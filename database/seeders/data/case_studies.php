@@ -88,6 +88,13 @@ return [
     [
         'slug' => 'geria', 'sector' => 'government', 'division' => 'software-engineering', 'visual' => 'geria', 'featured' => false,
         'url' => 'https://www.geriafrica.org', 'kind' => 'project',
+        'cover_image' => 'images/portfolio/geria/cover.webp',
+        'gallery' => [
+            ['src' => 'images/portfolio/geria/accueil-actualites.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Accueil : « Qui sommes-nous ? » et dernières actualités du GERIA', 'en' => 'Home page: “Who we are” and the latest GERIA news']],
+            ['src' => 'images/portfolio/geria/programmes.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Programmes et projets, dont les Rencontres intergénérationnelles (RITEV)', 'en' => 'Programmes and projects, including the intergenerational meetings (RITEV)']],
+            ['src' => 'images/portfolio/geria/publications.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Publications téléchargeables : le bulletin « Réformer » et la présentation du GERIA', 'en' => 'Downloadable publications: the “Réformer” bulletin and the GERIA presentation']],
+            ['src' => 'images/portfolio/geria/partenaires.webp', 'device' => 'mobile', 'alt' => ['fr' => 'Page Partenariat : les partenaires du GERIA et leurs coordonnées', 'en' => 'Partnership page: GERIA’s partners and their contact details']],
+        ],
         'techs' => ['php', 'bootstrap'],
         'client' => ['fr' => 'GERIA · Brazzaville', 'en' => 'GERIA · Brazzaville'],
         'title' => ['fr' => 'GERIA — site institutionnel d’un groupe d’expertise panafricain', 'en' => 'GERIA — institutional website for a pan-African think tank'],

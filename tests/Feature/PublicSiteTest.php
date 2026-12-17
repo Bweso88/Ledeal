@@ -115,8 +115,11 @@ class PublicSiteTest extends TestCase
         $this->get('/fr/portfolio/taxi-manager')->assertOk()
             ->assertSee('images/portfolio/taxi-manager/cover.webp')
             ->assertSee('images/portfolio/taxi-manager/admin-flotte.webp')
-            ->assertSee('Captures de l’application');
-        $this->get('/en/portfolio/scolia')->assertOk()->assertSee('Application screenshots')->assertSee('Parent home — Les Palmiers School');
+            ->assertSee('Captures d’écran');
+        $this->get('/en/portfolio/scolia')->assertOk()->assertSee('Screenshots')->assertSee('Parent home — Les Palmiers School');
+        $this->get('/en/portfolio/geria')->assertOk()
+            ->assertSee('images/portfolio/geria/programmes.webp')
+            ->assertSee('Partnership page: GERIA’s partners and their contact details', false);
         $this->get('/fr/portfolio')->assertOk()->assertSee('images/portfolio/yosefa/cover.webp')->assertSee('images/portfolio/ka-i-congo/cover.webp');
         foreach (CaseStudy::whereNotNull('cover_image')->get() as $study) {
             $this->assertFileExists(public_path($study->cover_image));

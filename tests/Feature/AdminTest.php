@@ -115,6 +115,7 @@ class AdminTest extends TestCase
     {
         $this->actingAs($this->admin);
         $study = CaseStudy::where('slug', 'geria')->firstOrFail();
+        $seeded = array_merge([$study->cover_image], array_column($seededGallery = $study->gallery, 'src'));
         $payload = ['kind' => 'project', 'slug' => 'geria', 'is_published' => 1]
             + collect(['title', 'client', 'summary', 'challenge', 'solution', 'outcome'])
                 ->mapWithKeys(fn ($f) => [$f => $study->getTranslations($f)])->all();
@@ -125,21 +126,26 @@ class AdminTest extends TestCase
         ])->assertRedirect();
 
         $study->refresh();
-        $uploaded = array_merge([$study->cover_image], array_column($study->gallery, 'src'));
+        $added = array_slice($study->gallery, -2);
+        $uploaded = array_merge([$study->cover_image], array_column($added, 'src'));
         $this->assertStringStartsWith('images/uploads/', $study->cover_image);
-        $this->assertSame(['mobile', 'desktop'], array_column($study->gallery, 'device'));
+        $this->assertCount(count($seededGallery) + 2, $study->gallery);
+        $this->assertSame(['mobile', 'desktop'], array_column($added, 'device'));
         foreach ($uploaded as $path) {
             $this->assertFileExists(public_path($path));
         }
-        $this->get('/fr/portfolio/geria')->assertOk()->assertSee($study->cover_image)->assertSee('Captures de l’application');
+        $this->get('/fr/portfolio/geria')->assertOk()->assertSee($study->cover_image)->assertSee('Captures d’écran');
 
-        // Remove everything: files uploaded through the admin are deleted from disk.
+        // Remove everything: admin uploads are deleted from disk, seeded screenshots are kept.
         $this->put("/admin/case-studies/{$study->id}", $payload + ['cover_image_remove' => 1, 'gallery_remove' => array_column($study->gallery, 'src')])->assertRedirect();
         $study->refresh();
         $this->assertNull($study->cover_image);
         $this->assertNull($study->gallery);
         foreach ($uploaded as $path) {
             $this->assertFileDoesNotExist(public_path($path));
+        }
+        foreach ($seeded as $path) {
+            $this->assertFileExists(public_path($path));
         }
     }
 }
